@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mk388859.github.io/japan-kaigo-sagashi/sitemap.xml
