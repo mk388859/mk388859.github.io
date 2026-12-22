@@ -1,19 +1,183 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>介護施設さがし（全国）｜地域・費用・介護度・医療・介護の質で比べる</title>
+<meta name="description" content="全国の介護施設・高齢者向け住宅51,578件から、地域・費用・介護度・医療・介護の質の5つで、条件に合って入れる施設を点数の高い順に並べる無料のサイトです。点数の付け方はすべて公開しています。">
+<link rel="canonical" href="https://mk388859.github.io/">
 <meta name="google-adsense-account" content="ca-pub-2163053888135626">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2163053888135626" crossorigin="anonymous"></script>
-<title>介護施設さがし（全国）</title>
-<meta name="description" content="全国の介護施設・高齢者向け住宅から、地域・費用・介護度・医療・介護の質の5つで、入れる施設を点数順に並べます。">
-<link rel="canonical" href="https://mk388859.github.io/japan-kaigo-sagashi/">
-<script>location.replace('/japan-kaigo-sagashi/' + location.search + location.hash);</script>
-<style>body{font-family:sans-serif;max-width:40em;margin:3em auto;padding:0 1em;line-height:1.8}</style>
+<style>
+  :root { --ink:#263238; --sub:#546e7a; --accent:#2e7d6b; --accent-dark:#1f5c4f; --bg:#faf9f6; --card:#fff; --line:#e0e6e3; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif; color:var(--ink); background:var(--bg); line-height:1.8; }
+  header { background:var(--card); border-bottom:1px solid var(--line); }
+  .wrap { max-width:880px; margin:0 auto; padding:0 20px; }
+  header .wrap { display:flex; flex-wrap:wrap; gap:8px 24px; align-items:center; padding-top:14px; padding-bottom:14px; }
+  .site-name { font-weight:700; font-size:1.1rem; color:var(--ink); text-decoration:none; }
+  nav { margin-left:auto; display:flex; flex-wrap:wrap; gap:4px 18px; font-size:.92rem; }
+  nav a { color:var(--accent-dark); text-decoration:none; }
+  nav a:hover { text-decoration:underline; }
+  main .wrap { padding-top:36px; padding-bottom:48px; }
+  h1 { font-size:1.7rem; line-height:1.45; margin:0 0 14px; }
+  h2 { font-size:1.25rem; margin:40px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--accent); }
+  h3 { font-size:1.05rem; margin:24px 0 6px; }
+  p { margin:10px 0; }
+  .lead { font-size:1.05rem; }
+  .cta { display:inline-block; margin:18px 0 6px; padding:13px 30px; background:var(--accent); color:#fff; border-radius:8px; text-decoration:none; font-weight:700; }
+  .cta:hover { background:var(--accent-dark); }
+  .note { color:var(--sub); font-size:.92rem; }
+  .axes { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin:18px 0; padding:0; list-style:none; }
+  .axes li { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .axes strong { display:block; color:var(--accent-dark); margin-bottom:4px; }
+  .links { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin:18px 0; padding:0; list-style:none; }
+  .links a { display:block; height:100%; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; color:var(--ink); text-decoration:none; }
+  .links a:hover { border-color:var(--accent); }
+  .links strong { display:block; color:var(--accent-dark); margin-bottom:4px; }
+  .links span { font-size:.92rem; color:var(--sub); }
+  .tbl { overflow-x:auto; margin:14px 0; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+  .tbl table { width:100%; min-width:680px; border-collapse:separate; border-spacing:0; font-size:.9rem; line-height:1.5; font-variant-numeric:tabular-nums; }
+  .tbl th, .tbl td { padding:6px 10px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; font-weight:400; }
+  .tbl thead th { color:var(--accent-dark); font-weight:700; vertical-align:bottom; }
+  .tbl th:first-child { position:sticky; left:0; background:var(--card); text-align:left; border-right:1px solid var(--line); }
+  .tbl .sum th, .tbl .sum td { font-weight:700; }
+  .tbl tbody tr:last-child th, .tbl tbody tr:last-child td { border-bottom:0; }
+  footer { background:var(--card); border-top:1px solid var(--line); font-size:.92rem; }
+  footer .wrap { padding-top:26px; padding-bottom:34px; }
+  footer nav { margin:0 0 14px; }
+  a { color:var(--accent-dark); }
+</style>
 </head>
 <body>
-<h1>介護施設さがし（全国）</h1>
-<p>全国の介護施設・高齢者向け住宅から、地域・費用・介護度・医療・介護の質の5つで、入れる施設を点数順に並べるサイトです。</p>
-<p><a href="/japan-kaigo-sagashi/">介護施設さがしを開く</a></p>
+<header>
+  <div class="wrap">
+    <a class="site-name" href="https://mk388859.github.io/">介護施設さがし（全国）</a>
+    <nav aria-label="主なページ">
+      <a href="https://mk388859.github.io/japan-kaigo-sagashi/">施設をさがす</a>
+      <a href="https://mk388859.github.io/japan-kaigo-sagashi/guide.html">施設の選び方</a>
+      <a href="https://mk388859.github.io/japan-kaigo-sagashi/method.html">点数の付け方</a>
+      <a href="https://mk388859.github.io/japan-kaigo-sagashi/about.html">運営者・お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>入れる介護施設を、条件に合う順に並べる</h1>
+    <p class="lead">「介護施設さがし」は、全国の介護施設・高齢者向け住宅（特別養護老人ホーム、介護老人保健施設、グループホーム、有料老人ホーム、サービス付き高齢者向け住宅など）<strong>51,578件</strong>から、条件に合って入れる施設を点数の高い順に並べる無料のサイトです。施設探しの最初の手がかりとして、ご家族、ケアマネジャー、ご本人に使っていただくことを目指しています。</p>
+    <p>施設探しでは、制度の上で入れるかどうか、場所、毎月の費用、必要な医療的ケアへの対応など、確かめることが多くあります。このサイトでは、まず制度の上で入れない施設を先に外し、残った候補を5つの点で比べられる形にします。入力した条件はお使いの端末の中だけで計算し、運営者には送られません。</p>
+    <a class="cta" href="https://mk388859.github.io/japan-kaigo-sagashi/">条件を入れて施設をさがす</a>
+    <p class="note">掲載料はいただいていません。広告や施設からの依頼で、点数や並び順が変わることはありません。</p>
+
+    <h2>比べるための5つの軸</h2>
+    <p>候補の施設には、次の5つについて0〜100点の点をつけ、「重視」の比重をつけて平均した総合点の高い順に並べます。総合点は入力した条件にどれだけ合うかの目安で、施設そのものの良し悪しを表す点ではありません。</p>
+    <ul class="axes">
+      <li><strong>地域</strong>探す場所の中心からの距離で点をつけます。ご家族が通える距離かどうかを比べられます。</li>
+      <li><strong>費用</strong>月額の目安と予算の関係で点をつけます。月額は公表されている料金などから計算した目安です。</li>
+      <li><strong>介護度</strong>入居者のうち、要介護度が近い方の割合を見ます。同じくらいの介護度の方が多い施設は、その状態の方のケアに慣れていることが多いためです。</li>
+      <li><strong>医療</strong>たん吸引、経管栄養、インスリン、酸素など、選んだ医療的ケアに対応しているかどうかを見ます。</li>
+      <li><strong>介護の質</strong>国の公表情報にある取り組みの記入と職員の体制を、同じ種類の施設どうしで比べた位置を点にします。</li>
+    </ul>
+
+    <h2>点数の考え方</h2>
+    <p>どの施設を外し、どう点を付けるかは、すべて公開しています。たとえば特養は原則要介護3以上の方、グループホームは認知症の診断があり、同じ市区町村に住民票がある方が対象です。こうした制度の条件に合わない施設は、点を付ける前に外します。</p>
+    <p>「介護の質」の点は、介護サービス情報公表システムで施設が「実施している」と記入したチェック項目の割合と、職員の体制（職員1人当たりの利用者数、介護福祉士の割合、経験5年以上の職員の割合、退職の少なさ）をもとに、全国の同じ種類の施設の中での順位を0〜100点に直したものです。真ん中くらいの施設はおよそ50点になります。</p>
+    <p>ただし、この点は施設の自己申告にもとづくもので、実際のケアの良し悪しを直接はかったものではありません。情報が公表されていない施設は「情報なし」として分け、質が低いこととは扱いません。点は候補をしぼる手がかりとして使い、見学や面談、ケアマネジャーなどへの相談で確かめてください。</p>
+    <p><a href="https://mk388859.github.io/japan-kaigo-sagashi/method.html">点数の付け方をくわしく見る</a></p>
+
+    <h2>はじめて施設を探す方へ</h2>
+    <p>施設の種類の違い、費用の見方、公表されている情報の読み方、見学で確かめたいことを、ガイドにまとめています。まず相談先を決め、場所・費用・介護度・医療・重視することの5つを家族で話し合っておくと、見学や申込みで迷いにくくなります。</p>
+    <ul class="links">
+      <li><a href="https://mk388859.github.io/japan-kaigo-sagashi/guide.html"><strong>介護施設の選び方ガイド</strong><span>施設の種類、費用の見方、見学のポイント</span></a></li>
+      <li><a href="https://mk388859.github.io/japan-kaigo-sagashi/method.html"><strong>点数の付け方</strong><span>外す条件、5つの点、根拠と限界、データの出所</span></a></li>
+      <li><a href="https://mk388859.github.io/japan-kaigo-sagashi/about.html"><strong>運営者・お問い合わせ</strong><span>運営の方針、情報の誤りのお知らせ先</span></a></li>
+      <li><a href="https://mk388859.github.io/japan-kaigo-sagashi/privacy.html"><strong>プライバシーポリシー</strong><span>入力した条件、広告、外部に送られる情報の扱い</span></a></li>
+    </ul>
+
+    <h2 id="counts">都道府県別・種類別の掲載件数</h2>
+    <p>このサイトに載っている51,578件を、施設のある都道府県と種類ごとに数えました。いちばん多いのはグループホーム（14,236件）、次が特養（11,091件）です。介護付きホームは、東京都・神奈川県・埼玉県の3都県に2,127件あり、全国の3分の1を超えます。同じ「施設探し」でも、お住まいの地域によって、候補に多く挙がる種類が変わります。</p>
+    <p><strong>住宅型有料老人ホームは、実際より少なく出る地域があります。</strong>国の介護サービス情報公表システムに、情報が載っていないホームがあるためです。表の※は、載っていないホームがあることを運営者が確かめた31都道府県で、「－」の6都府県（秋田県・山形県・東京都・滋賀県・大阪府・宮崎県）は1件も載っていません。住宅型がないという意味ではないので、これらの地域で探すときは、都道府県や市の有料老人ホームの一覧もあわせてご覧ください。</p>
+    <div class="tbl" tabindex="0" role="region" aria-labelledby="counts">
+      <table>
+        <thead><tr><th scope="col">都道府県</th><th scope="col">合計</th><th scope="col">特養</th><th scope="col">老健</th><th scope="col">介護<br>医療院</th><th scope="col">グループ<br>ホーム</th><th scope="col">介護付き<br>ホーム</th><th scope="col">住宅型有料<br>老人ホーム</th><th scope="col">サ高住</th></tr></thead>
+        <tbody>
+          <tr class="sum"><th scope="row">全国</th><td>51,578</td><td>11,091</td><td>4,091</td><td>938</td><td>14,236</td><td>6,061</td><td>7,740</td><td>7,393</td></tr>
+          <tr><th scope="row">北海道</th><td>2,832</td><td>505</td><td>178</td><td>53</td><td>996</td><td>285</td><td>343※</td><td>472</td></tr>
+          <tr><th scope="row">青森県</th><td>1,023</td><td>149</td><td>60</td><td>12</td><td>314</td><td>20</td><td>374</td><td>94</td></tr>
+          <tr><th scope="row">岩手県</th><td>800</td><td>189</td><td>66</td><td>8</td><td>200</td><td>32</td><td>221</td><td>84</td></tr>
+          <tr><th scope="row">宮城県</th><td>944</td><td>235</td><td>97</td><td>3</td><td>303</td><td>71</td><td>116※</td><td>119</td></tr>
+          <tr><th scope="row">秋田県</th><td>506</td><td>155</td><td>50</td><td>7</td><td>190</td><td>56</td><td>－※</td><td>48</td></tr>
+          <tr><th scope="row">山形県</th><td>448</td><td>165</td><td>43</td><td>7</td><td>139</td><td>35</td><td>－※</td><td>59</td></tr>
+          <tr><th scope="row">福島県</th><td>863</td><td>206</td><td>83</td><td>17</td><td>256</td><td>73</td><td>122</td><td>106</td></tr>
+          <tr><th scope="row">茨城県</th><td>1,198</td><td>328</td><td>140</td><td>14</td><td>267</td><td>73</td><td>170</td><td>206</td></tr>
+          <tr><th scope="row">栃木県</th><td>767</td><td>233</td><td>63</td><td>13</td><td>181</td><td>69</td><td>60※</td><td>148</td></tr>
+          <tr><th scope="row">群馬県</th><td>1,334</td><td>260</td><td>96</td><td>12</td><td>273</td><td>96</td><td>448</td><td>149</td></tr>
+          <tr><th scope="row">埼玉県</th><td>2,093</td><td>500</td><td>153</td><td>18</td><td>462</td><td>569</td><td>48※</td><td>343</td></tr>
+          <tr><th scope="row">千葉県</th><td>1,910</td><td>553</td><td>152</td><td>25</td><td>491</td><td>238</td><td>83※</td><td>368</td></tr>
+          <tr><th scope="row">東京都</th><td>2,859</td><td>627</td><td>193</td><td>36</td><td>716</td><td>943</td><td>－※</td><td>344</td></tr>
+          <tr><th scope="row">神奈川県</th><td>2,743</td><td>483</td><td>195</td><td>16</td><td>815</td><td>615</td><td>286※</td><td>333</td></tr>
+          <tr><th scope="row">新潟県</th><td>1,012</td><td>333</td><td>97</td><td>26</td><td>286</td><td>76</td><td>91※</td><td>103</td></tr>
+          <tr><th scope="row">富山県</th><td>509</td><td>118</td><td>48</td><td>32</td><td>195</td><td>13</td><td>13※</td><td>90</td></tr>
+          <tr><th scope="row">石川県</th><td>546</td><td>117</td><td>40</td><td>16</td><td>173</td><td>33</td><td>114※</td><td>53</td></tr>
+          <tr><th scope="row">福井県</th><td>365</td><td>112</td><td>35</td><td>10</td><td>107</td><td>38</td><td>17※</td><td>46</td></tr>
+          <tr><th scope="row">山梨県</th><td>338</td><td>108</td><td>31</td><td>3</td><td>73</td><td>16</td><td>38</td><td>69</td></tr>
+          <tr><th scope="row">長野県</th><td>1,038</td><td>250</td><td>95</td><td>18</td><td>266</td><td>122</td><td>179</td><td>108</td></tr>
+          <tr><th scope="row">岐阜県</th><td>1,059</td><td>187</td><td>71</td><td>13</td><td>289</td><td>45</td><td>297</td><td>157</td></tr>
+          <tr><th scope="row">静岡県</th><td>1,364</td><td>298</td><td>124</td><td>33</td><td>414</td><td>153</td><td>186※</td><td>156</td></tr>
+          <tr><th scope="row">愛知県</th><td>2,705</td><td>440</td><td>183</td><td>31</td><td>614</td><td>284</td><td>841</td><td>312</td></tr>
+          <tr><th scope="row">三重県</th><td>1,000</td><td>209</td><td>75</td><td>8</td><td>204</td><td>59</td><td>205</td><td>212</td></tr>
+          <tr><th scope="row">滋賀県</th><td>451</td><td>140</td><td>32</td><td>4</td><td>157</td><td>12</td><td>－※</td><td>106</td></tr>
+          <tr><th scope="row">京都府</th><td>856</td><td>220</td><td>69</td><td>23</td><td>247</td><td>96</td><td>55</td><td>146</td></tr>
+          <tr><th scope="row">大阪府</th><td>2,689</td><td>579</td><td>216</td><td>22</td><td>681</td><td>399</td><td>－※</td><td>792</td></tr>
+          <tr><th scope="row">兵庫県</th><td>1,786</td><td>469</td><td>173</td><td>27</td><td>449</td><td>249</td><td>3※</td><td>416</td></tr>
+          <tr><th scope="row">奈良県</th><td>574</td><td>118</td><td>56</td><td>8</td><td>154</td><td>64</td><td>109</td><td>65</td></tr>
+          <tr><th scope="row">和歌山県</th><td>641</td><td>123</td><td>43</td><td>12</td><td>134</td><td>40</td><td>170</td><td>119</td></tr>
+          <tr><th scope="row">鳥取県</th><td>315</td><td>54</td><td>50</td><td>11</td><td>99</td><td>29</td><td>21※</td><td>51</td></tr>
+          <tr><th scope="row">島根県</th><td>458</td><td>113</td><td>30</td><td>13</td><td>146</td><td>32</td><td>71</td><td>53</td></tr>
+          <tr><th scope="row">岡山県</th><td>1,016</td><td>236</td><td>82</td><td>24</td><td>347</td><td>124</td><td>83※</td><td>120</td></tr>
+          <tr><th scope="row">広島県</th><td>1,148</td><td>264</td><td>107</td><td>39</td><td>373</td><td>114</td><td>29※</td><td>222</td></tr>
+          <tr><th scope="row">山口県</th><td>792</td><td>156</td><td>57</td><td>29</td><td>192</td><td>40</td><td>208※</td><td>110</td></tr>
+          <tr><th scope="row">徳島県</th><td>458</td><td>85</td><td>53</td><td>25</td><td>146</td><td>6</td><td>66</td><td>77</td></tr>
+          <tr><th scope="row">香川県</th><td>525</td><td>101</td><td>49</td><td>15</td><td>114</td><td>53</td><td>123</td><td>70</td></tr>
+          <tr><th scope="row">愛媛県</th><td>880</td><td>162</td><td>67</td><td>18</td><td>340</td><td>88</td><td>44※</td><td>161</td></tr>
+          <tr><th scope="row">高知県</th><td>394</td><td>66</td><td>28</td><td>35</td><td>153</td><td>44</td><td>38※</td><td>30</td></tr>
+          <tr><th scope="row">福岡県</th><td>2,568</td><td>444</td><td>172</td><td>53</td><td>681</td><td>236</td><td>767※</td><td>215</td></tr>
+          <tr><th scope="row">佐賀県</th><td>703</td><td>65</td><td>41</td><td>10</td><td>193</td><td>59</td><td>317※</td><td>18</td></tr>
+          <tr><th scope="row">長崎県</th><td>883</td><td>167</td><td>60</td><td>13</td><td>334</td><td>65</td><td>132※</td><td>112</td></tr>
+          <tr><th scope="row">熊本県</th><td>1,221</td><td>235</td><td>93</td><td>53</td><td>252</td><td>74</td><td>414※</td><td>100</td></tr>
+          <tr><th scope="row">大分県</th><td>622</td><td>131</td><td>70</td><td>18</td><td>155</td><td>55</td><td>129※</td><td>64</td></tr>
+          <tr><th scope="row">宮崎県</th><td>437</td><td>109</td><td>43</td><td>19</td><td>186</td><td>57</td><td>－※</td><td>23</td></tr>
+          <tr><th scope="row">鹿児島県</th><td>1,157</td><td>212</td><td>87</td><td>29</td><td>363</td><td>56</td><td>321※</td><td>89</td></tr>
+          <tr><th scope="row">沖縄県</th><td>748</td><td>82</td><td>45</td><td>7</td><td>116</td><td>55</td><td>388※</td><td>55</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">単位は件。2026年11月30日から12月7日にかけて取得した公表情報を、このサイトで数えたものです。特養は地域密着型を含みます。介護付きホームは、介護付き有料老人ホームのほか、介護付きの指定を受けたサ高住とケアハウスを含みます。全国と三重県の合計には、介護付きでないケアハウスなど28件（三重県だけ掲載）を含みます。※のない県にも、載っていない施設があることがあります。</p>
+
+    <h2>データの出どころ</h2>
+    <p>施設の情報は、厚生労働省「介護サービス情報公表システム」の公表情報と、同システムから抽出したオープンデータ（CC BY 4.0）を、このサイトで計算・加工したものです。施設が記入した内容にもとづくため、記入の誤りや古い情報が含まれることがあります。月額や空きの目安、点数は参考の値です。入居の判断の前に、必ず施設に確かめてください。</p>
+
+    <h2>介護施設の方・学ぶ方へ（Katan）</h2>
+    <p>運営者は「Katan」の名前で、介護施設向けのデータ分析・コンサルティングと、統計・データ分析の個別指導を個人で行っています。国の公開データと施設のデータを組み合わせて、強みを数字で示すこと、人の配置を見直すことをお手伝いします。ご利用の有無は、このサイトの点数や並び順に関係しません。</p>
+    <p><a href="https://mk388859.github.io/katan/">Katan のページを見る</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="フッター">
+      <a href="https://mk388859.github.io/japan-kaigo-sagashi/">施設をさがす</a>
+      <a href="https://mk388859.github.io/japan-kaigo-sagashi/guide.html">施設の選び方</a>
+      <a href="https://mk388859.github.io/japan-kaigo-sagashi/method.html">点数の付け方</a>
+      <a href="https://mk388859.github.io/japan-kaigo-sagashi/about.html">運営者・お問い合わせ</a>
+      <a href="https://mk388859.github.io/japan-kaigo-sagashi/privacy.html">プライバシーポリシー</a>
+      <a href="https://mk388859.github.io/katan/">Katan</a>
+    </nav>
+    <p><strong>運営者：角谷 正志（かどや まさし）</strong></p>
+    <p>大学院で、介護施設のケアの質を研究しています。このサイトは、運営者が個人で作っている私的なサイトです。所属する大学・研究室とは関係がなく、大学や研究室が運営・監修するものではありません。国の公表情報とオープンデータだけをもとに作っており、このサイトで得た情報を研究に使うことはありません。</p>
+    <p>情報の誤りのお知らせ、施設の方からの訂正・削除のお申し出、そのほかのお問い合わせ：<a href="mailto:mkadoya1918@gmail.com">mkadoya1918@gmail.com</a>（個人で運営しているため、お返事に数日いただくことがあります）</p>
+  </div>
+</footer>
 </body>
 </html>
